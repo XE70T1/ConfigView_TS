@@ -1,0 +1,18 @@
+{
+    "dev_mode": {
+        "comment": "Value Choices: 0=OFF, 1=ON",
+        "value": 0
+    },
+    "display_mode": {
+        "comment": "Value Choices: 0=LightMode, 1=DarkMode",
+        "value": 0
+    },
+    "recent_files": {
+        "configuration": []
+    },
+    "show_item": {
+        "board_details": 1,
+        "io_color_key": 1,
+        "recent_file": 0
+    }
+}

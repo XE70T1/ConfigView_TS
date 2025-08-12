@@ -1,0 +1,448 @@
+{
+	"AC_Output": [
+		{
+			"signal_string": "SAFETY OUT"
+		},
+		{
+			"signal_string": "REWIND SOL"
+		},
+		{
+			"signal_string": "ERROR RESET LAMP"
+		},
+		{
+			"signal_string": "TFORM MOLD SLCT"
+		},
+		{
+			"signal_string": "WATCHDOG OUT"
+		},
+		{
+			"signal_string": "SAFETY RELAY OUT"
+		},
+		{
+			"signal_string": "BLOWFORM SOL"
+		},
+		{
+			"signal_string": "AUX 2 SOL"
+		},
+		{
+			"signal_string": "FORM AIR EJ"
+		},
+		{
+			"signal_string": "STRIPPER OUT"
+		},
+		{
+			"signal_string": "BLADDER SOL"
+		},
+		{
+			"signal_string": "AUX SOL 1"
+		},
+		{
+			"signal_string": "VAC BLEED SOL"
+		},
+		{
+			"signal_string": "MAIN VAC SOL"
+		},
+		{
+			"signal_string": "AUX 3 SOL"
+		},
+		{
+			"signal_string": "BFORM MOLD SLCT"
+		},
+		{
+			"signal_string": "TFORM BRK OUT"
+		},
+		{
+			"signal_string": "BFORM BRK OUT"
+		},
+		{
+			"signal_string": "TTRIM BRK OUT"
+		},
+		{
+			"signal_string": "BTRIM BRK OUT"
+		},
+		{
+			"signal_string": "CYCLE ON LAMP"
+		},
+		{
+			"signal_string": "LUBE TOGGLE"
+		},
+		{
+			"signal_string": "OIL MIST SOL"
+		},
+		{
+			"signal_string": "OVEN CLOSE ENB"
+		},
+		{
+			"signal_string": "KNIFE SOL"
+		},
+		{
+			"signal_string": "LUBE SOL"
+		},
+		{
+			"signal_string": "SLIDE LUBE SOL"
+		},
+		{
+			"signal_string": "TFORM OUT LAMP"
+		},
+		{
+			"signal_string": "BFORM OUT LAMP"
+		},
+		{
+			"signal_string": "MAIN VAC ERR"
+		},
+		{
+			"signal_string": "SHIM TIGHTER"
+		},
+		{
+			"signal_string": "SHIM LOOSER"
+		},
+		{
+			"signal_string": "PLUG ENB"
+		},
+		{
+			"signal_string": "KNIFE SSR ON"
+		},
+		{
+			"signal_string": "HOLE EJECT"
+		},
+		{
+			"signal_string": "FRMR GRDS OK"
+		},
+		{
+			"signal_string": "ROBOT EOI"
+		},
+		{
+			"signal_string": "PLUG HTR CONT"
+		},
+		{
+			"signal_string": "TTRIM OUT LAMP"
+		},
+		{
+			"signal_string": "BTRIM OUT LAMP"
+		},
+		{
+			"signal_string": "TRIM AIR EJ"
+		},
+		{
+			"signal_string": "WARNING BELL"
+		},
+		{
+			"signal_string": "OVEN JET SOL"
+		},
+		{
+			"signal_string": "OVN OFF WRNING"
+		}
+	],
+	"AC_Input": [
+		{
+			"signal_string": "DISCONNECT ON"
+		},
+		{
+			"signal_string": "ERROR RESET"
+		},
+		{
+			"signal_string": "CONTROLS ON"
+		},
+		{
+			"signal_string": "SAFETY RESET"
+		},
+		{
+			"signal_string": "CYCLE ON"
+		},
+		{
+			"signal_string": "OVEN ON"
+		},
+		{
+			"signal_string": "FORM ON"
+		},
+		{
+			"signal_string": "BLOWFORM SS"
+		},
+		{
+			"signal_string": "MAN/AUTO MODE"
+		},
+		{
+			"signal_string": "TOP FORM JG UP"
+		},
+		{
+			"signal_string": "TOP FORM JG DN"
+		},
+		{
+			"signal_string": "BOT FORM JG UP"
+		},
+		{
+			"signal_string": "BOT FORM JG DN"
+		},
+		{
+			"signal_string": "INDEX JG FWD"
+		},
+		{
+			"signal_string": "INDEX JG REV"
+		},
+		{
+			"signal_string": "SHIM TIGHT"
+		},
+		{
+			"signal_string": "SHIM LOOSE"
+		},
+		{
+			"signal_string": "TOP TRIM JG UP"
+		},
+		{
+			"signal_string": "TOP TRIM JG DN"
+		},
+		{
+			"signal_string": "BOT TRIM JG DN"
+		},
+		{
+			"signal_string": "BOT TRIM JG UP"
+		},
+		{
+			"signal_string": "UNWIND MODE"
+		},
+		{
+			"signal_string": "ADD ONE CNT"
+		},
+		{
+			"signal_string": "SUB ONE CNT"
+		},
+		{
+			"signal_string": "RESET CNT"
+		},
+		{
+			"signal_string": "ROLLSTOCK ON"
+		},
+		{
+			"signal_string": "INDEX RN/JG SS"
+		},
+		{
+			"signal_string": "UNWIND EYE"
+		},
+		{
+			"signal_string": "OVEN OPEN LS"
+		},
+		{
+			"signal_string": "PSC SAG EYE"
+		},
+		{
+			"signal_string": "LOW OIL"
+		},
+		{
+			"signal_string": "LOW LUBE"
+		},
+		{
+			"signal_string": "LUBE PRESS SW"
+		},
+		{
+			"signal_string": "TRIM ON"
+		},
+		{
+			"signal_string": "PLUG KEY ON"
+		},
+		{
+			"signal_string": "JOG PLUG UP"
+		},
+		{
+			"signal_string": "JOG PLUG DOWN"
+		},
+		{
+			"signal_string": "VAC PRESS SW"
+		},
+		{
+			"signal_string": "REG EYE"
+		},
+		{
+			"signal_string": "NEAR SHT DET"
+		},
+		{
+			"signal_string": "FAR SHT DET"
+		},
+		{
+			"signal_string": "TRIM IN PLACE"
+		},
+		{
+			"signal_string": "NEAR TOOL PIN"
+		},
+		{
+			"signal_string": "FAR TOOL PIN"
+		},
+		{
+			"signal_string": "PREHEATER DB"
+		},
+		{
+			"signal_string": "ESTOP MAIN"
+		},
+		{
+			"signal_string": "ESTOP NEAR REAR"
+		},
+		{
+			"signal_string": "ESTOP FAR REAR"
+		},
+		{
+			"signal_string": "ESTOP FAR FRONT"
+		},
+		{
+			"signal_string": "ESTOP NEAR FRNT"
+		},
+		{
+			"signal_string": "TOP PLAT SFTY"
+		},
+		{
+			"signal_string": "SEGAN CRASH BR"
+		},
+		{
+			"signal_string": "BOT PLAT SFTY"
+		},
+		{
+			"signal_string": "OVEN SFTY PIN"
+		},
+		{
+			"signal_string": "GUARD NEAR FRNT"
+		},
+		{
+			"signal_string": "GUARD NEAR REAR"
+		},
+		{
+			"signal_string": "GUARD FAR REAR"
+		},
+		{
+			"signal_string": "GUARD FAR FRONT"
+		},
+		{
+			"signal_string": "GUARD FAR 2"
+		},
+		{
+			"signal_string": "GUARD FAR 3"
+		},
+		{
+			"signal_string": "FAR TKT BOOTH"
+		},
+		{
+			"signal_string": "NEAR TKT BOOTH"
+		},
+		{
+			"signal_string": "SHEET DETECT"
+		},
+		{
+			"signal_string": "ROBOT GUARDS OK"
+		},
+		{
+			"signal_string": "TOP TRIM SFTY PN"
+		},
+		{
+			"signal_string": "TFORM BRK AIR"
+		},
+		{
+			"signal_string": "BFORM BRK AIR"
+		},
+		{
+			"signal_string": "TTRIM BRK AIR"
+		},
+		{
+			"signal_string": "BTRIM BRK AIR"
+		}
+	],
+	"DC_Input": [
+		{
+			"signal_string": "INDEX SERVO OK"
+		},
+		{
+			"signal_string": "TFORM SERVO OK"
+		},
+		{
+			"signal_string": "BFORM SERVO OK"
+		},
+		{
+			"signal_string": "SHIM SERVO OK"
+		},
+		{
+			"signal_string": "TFORM BRK IN"
+		},
+		{
+			"signal_string": "BFORM BRK IN"
+		},
+		{
+			"signal_string": "TTRIM BRK IN"
+		},
+		{
+			"signal_string": "BTRIM BRK IN"
+		},
+		{
+			"signal_string": "SHIM TIGHT EOT"
+		},
+		{
+			"signal_string": "SHIM LOOSE EOT"
+		},
+		{
+			"signal_string": "TFORM OPEN LS"
+		},
+		{
+			"signal_string": "BFORM OPEN LS"
+		},
+		{
+			"signal_string": "TFORM CLOSE LS"
+		},
+		{
+			"signal_string": "BFORM CLOSE LS"
+		},
+		{
+			"signal_string": "TTRIM CLOSE LS"
+		},
+		{
+			"signal_string": "BTRIM CLOSE LS"
+		},
+		{
+			"signal_string": "TTRIM OPEN LS"
+		},
+		{
+			"signal_string": "BTRIM OPEN LS"
+		},
+		{
+			"signal_string": "PLUG UP LS"
+		},
+		{
+			"signal_string": "PLUG DN LS"
+		},
+		{
+			"signal_string": "PRINT LABEL"
+		},
+		{
+			"signal_string": "NEAR FORM HIT"
+		},
+		{
+			"signal_string": "FAR FORM HIT"
+		},
+		{
+			"signal_string": "TTRIM SERVO OK"
+		},
+		{
+			"signal_string": "BTRIM SERVO OK"
+		},
+		{
+			"signal_string": "PLUG SERVO OK"
+		}
+	],
+	"DC_Output": [
+		{
+			"signal_string": "SERVOS ENABLE"
+		},
+		{
+			"signal_string": "PLUG RESET"
+		},
+		{
+			"signal_string": "INDEX RESET"
+		},
+		{
+			"signal_string": "TFORM RESET"
+		},
+		{
+			"signal_string": "BFORM RESET"
+		},
+		{
+			"signal_string": "TTRIM RESET"
+		},
+		{
+			"signal_string": "BTRIM RESET"
+		}
+	]
+}
