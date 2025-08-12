@@ -1,0 +1,2024 @@
+{
+  "machine_name": "Brown",
+  "machine_number": 3,
+  "plant_code": "CP",
+  "signal_polarity_rev": 1,
+  "periodic_timer": {
+    "fast_timer": 100,
+    "slow_timer": 10000
+  },
+  "oven": {
+    "heater_count": 24,
+    "thermocouple_count": 26,
+    "variable_zoning": {
+      "heater_faredge": 22,
+      "heater_nearedge": 21,
+      "heater_plug": 24,
+      "heater_frontrad": 25
+    }
+  },
+  "pulse_control": {
+    "pulse_per_move": {
+      "pulse_index": 105,
+      "pulse_topform": 200,
+      "pulse_bottomform": 200,
+      "pulse_toptrim": 200,
+      "pulse_bottomtrim": 200,
+      "pulse_plugdrive": 200
+    },
+    "pulse_max_stroke": {
+      "max_pulse_topform": 7002,
+      "max_pulse_bottomform": 6992,
+      "max_pulse_toptrim": 7482,
+      "max_pulse_bottomtrim": 19531
+    },
+    "pulse_scale": {
+      "plugdrive_scale_factor": 1400
+    }
+  },
+  "ad_da_multiplyers": {
+    "ad": {
+      "current_phaseA": 1,
+      "current_phaseB": 1,
+      "current_phaseC": 1,
+      "current_phaseD": 1,
+      "shim_position": 4
+    },
+    "da": {
+      "unwind_scalar": 6
+    }
+  },
+  "motherboard": {
+    "slots": [
+      {
+        "index": 1,
+        "board": {
+          "$type": "pcie144",
+          "ports": [
+            {
+              "index": 0,
+              "control_register": {
+                "lo": "out",
+                "mid": "out",
+                "hi_lo": "out",
+                "hi_hi": "out"
+              },
+              "interface_cards": [
+                {
+                  "$type": "servo",
+                  "index": 0,
+                  "channels": [
+                    {
+                      "index": 0,
+                      "signal": {
+                        "name": "SERVOCONTROLLER_SheetAdvance_Forward"
+                      }
+                    },
+                    {
+                      "index": 1,
+                      "signal": {
+                        "name": "SERVOCONTROLLER_SheetAdvance_Reverse"
+                      }
+                    },
+                    {
+                      "index": 2,
+                      "signal": {
+                        "name": "SERVOCONTROLLER_Thermoformer_Top_Forward"
+                      }
+                    },
+                    {
+                      "index": 3,
+                      "signal": {
+                        "name": "SERVOCONTROLLER_Thermoformer_Top_Reverse"
+                      }
+                    },
+                    {
+                      "index": 4,
+                      "signal": {
+                        "name": "SERVOCONTROLLER_Thermoformer_Bottom_Forward"
+                      }
+                    },
+                    {
+                      "index": 5,
+                      "signal": {
+                        "name": "SERVOCONTROLLER_Thermoformer_Bottom_Reverse"
+                      }
+                    },
+                    {
+                      "index": 6,
+                      "signal": {
+                        "name": "SERVOCONTROLLER_TopTrim_Open"
+                      }
+                    },
+                    {
+                      "index": 7,
+                      "signal": {
+                        "name": "SERVOCONTROLLER_TopTrim_Close"
+                      }
+                    },
+                    {
+                      "index": 8,
+                      "signal": {
+                        "name": "SERVOCONTROLLER_PLACE_HOLDER"
+                      }
+                    },
+                    {
+                      "index": 9,
+                      "signal": {
+                        "name": null
+                      }
+                    },
+                    {
+                      "index": 10,
+                      "signal": {
+                        "name": null
+                      }
+                    },
+                    {
+                      "index": 11,
+                      "signal": {
+                        "name": null
+                      }
+                    },
+                    {
+                      "index": 12,
+                      "signal": {
+                        "name": null
+                      }
+                    },
+                    {
+                      "index": 13,
+                      "signal": {
+                        "name": null
+                      }
+                    },
+                    {
+                      "index": 14,
+                      "signal": {
+                        "name": null
+                      }
+                    },
+                    {
+                      "index": 15,
+                      "signal": {
+                        "name": null
+                      }
+                    },
+                    {
+                      "index": 16,
+                      "signal": {
+                        "name": "SERVOCONTROLLER_BottomTrim_Open"
+                      }
+                    },
+                    {
+                      "index": 17,
+                      "signal": {
+                        "name": "SERVOCONTROLLER_BottomTrim_Close"
+                      }
+                    },
+                    {
+                      "index": 18,
+                      "signal": {
+                        "name": "SERVOCONTROLLER_PlugDrive_Retract"
+                      }
+                    },
+                    {
+                      "index": 19,
+                      "signal": {
+                        "name": "SERVOCONTROLLER_PlugDrive_Extend"
+                      }
+                    },
+                    {
+                      "index": 20,
+                      "signal": {
+                        "name": null
+                      }
+                    },
+                    {
+                      "index": 21,
+                      "signal": {
+                        "name": null
+                      }
+                    },
+                    {
+                      "index": 22,
+                      "signal": {
+                        "name": null
+                      }
+                    },
+                    {
+                      "index": 23,
+                      "signal": {
+                        "name": null
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "control_register": {
+                "lo": "in",
+                "mid": "in",
+                "hi_lo": "in",
+                "hi_hi": "in"
+              },
+              "interface_cards": [
+                {
+                  "$type": "DIO",
+                  "index": 1,
+                  "rack": 5,
+                  "channels": [
+                    {
+                      "index": 0,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TFORM BRK AIR"
+                        }
+                      }
+                    },
+                    {
+                      "index": 1,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "BFORM BRK AIR"
+                        }
+                      }
+                    },
+                    {
+                      "index": 2,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TTRIM BRK AIR"
+                        }
+                      }
+                    },
+                    {
+                      "index": 3,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "BTRIM BRK AIR"
+                        }
+                      }
+                    },
+                    {
+                      "index": 4,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TFORM BRK IN"
+                        }
+                      }
+                    },
+                    {
+                      "index": 5,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "BFORM BRK IN"
+                        }
+                      }
+                    },
+                    {
+                      "index": 6,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TTRIM BRK IN"
+                        }
+                      }
+                    },
+                    {
+                      "index": 7,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "BTRIM BRK IN"
+                        }
+                      }
+                    },
+                    {
+                      "index": 8,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "INDEX SERVO OK"
+                        }
+                      }
+                    },
+                    {
+                      "index": 9,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TFORM SERVO OK"
+                        }
+                      }
+                    },
+                    {
+                      "index": 10,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "BFORM SERVO OK"
+                        }
+                      }
+                    },
+                    {
+                      "index": 11,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TTRIM SERVO OK"
+                        }
+                      }
+                    },
+                    {
+                      "index": 12,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "BTRIM SERVO OK"
+                        }
+                      }
+                    },
+                    {
+                      "index": 13,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "PLUG SERVO OK"
+                        }
+                      }
+                    },
+                    {
+                      "index": 14,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "PLUG UP LS"
+                        }
+                      }
+                    },
+                    {
+                      "index": 15,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": ""
+                        }
+                      }
+                    },
+                    {
+                      "index": 16,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TFORM OPEN LS"
+                        }
+                      }
+                    },
+                    {
+                      "index": 17,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TFORM CLOSE LS"
+                        }
+                      }
+                    },
+                    {
+                      "index": 18,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "BFORM OPEN LS"
+                        }
+                      }
+                    },
+                    {
+                      "index": 19,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "BFORM CLOSE LS"
+                        }
+                      }
+                    },
+                    {
+                      "index": 20,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TTRIM OPEN LS"
+                        }
+                      }
+                    },
+                    {
+                      "index": 21,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TTRIM CLOSE LS"
+                        }
+                      }
+                    },
+                    {
+                      "index": 22,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "BTRIM OPEN LS"
+                        }
+                      }
+                    },
+                    {
+                      "index": 23,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "BTRIM CLOSE LS"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "control_register": {
+                "lo": "out",
+                "mid": "in",
+                "hi_lo": "out",
+                "hi_hi": "out"
+              },
+              "interface_cards": [
+                {
+                  "$type": "DIO",
+                  "index": 2,
+                  "rack": 9,
+                  "channels": [
+                    {
+                      "index": 0,
+                      "module": null
+                    },
+                    {
+                      "index": 1,
+                      "module": null
+                    },
+                    {
+                      "index": 2,
+                      "module": null
+                    },
+                    {
+                      "index": 3,
+                      "module": null
+                    },
+                    {
+                      "index": 4,
+                      "module": null
+                    },
+                    {
+                      "index": 5,
+                      "module": null
+                    },
+                    {
+                      "index": 6,
+                      "module": null
+                    },
+                    {
+                      "index": 7,
+                      "module": null
+                    },
+                    {
+                      "index": 8,
+                      "module": {
+                        "part_number": "IDC5NP",
+                        "signal": {
+                          "name": "NEAR FORM HIT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 9,
+                      "module": {
+                        "part_number": "IDC5NP",
+                        "signal": {
+                          "name": "FAR FORM HIT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 10,
+                      "module": {
+                        "part_number": "IDC5NP",
+                        "signal": {
+                          "name": "PREHEATER DB"
+                        }
+                      }
+                    },
+                    {
+                      "index": 11,
+                      "module": {
+                        "part_number": "IDC5NP",
+                        "signal": {
+                          "name": "INDEX RN/JG SS"
+                        }
+                      }
+                    },
+                    {
+                      "index": 12,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "UNWIND MODE"
+                        }
+                      }
+                    },
+                    {
+                      "index": 13,
+                      "module": null
+                    },
+                    {
+                      "index": 14,
+                      "module": null
+                    },
+                    {
+                      "index": 15,
+                      "module": {
+                        "part_number": "IDC5NP",
+                        "signal": {
+                          "name": "PRINT LABEL"
+                        }
+                      }
+                    },
+                    {
+                      "index": 16,
+                      "module": null
+                    },
+                    {
+                      "index": 17,
+                      "module": null
+                    },
+                    {
+                      "index": 18,
+                      "module": null
+                    },
+                    {
+                      "index": 19,
+                      "module": null
+                    },
+                    {
+                      "index": 20,
+                      "module": null
+                    },
+                    {
+                      "index": 21,
+                      "module": null
+                    },
+                    {
+                      "index": 22,
+                      "module": null
+                    },
+                    {
+                      "index": 23,
+                      "module": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "control_register": {
+                "lo": "out",
+                "mid": "out",
+                "hi_lo": "out",
+                "hi_hi": "out"
+              },
+              "interface_cards": [
+                {
+                  "$type": "oven",
+                  "index": 3,
+                  "channels": [
+                    {
+                      "index": 0,
+                      "signal": {
+                        "name": "HEATERS_1-8_ON"
+                      }
+                    },
+                    {
+                      "index": 1,
+                      "signal": {
+                        "name": "HEATERS_9-16_ON"
+                      }
+                    },
+                    {
+                      "index": 2,
+                      "signal": {
+                        "name": "HEATERS_17-24_ON"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "control_register": {
+                "lo": "out",
+                "mid": "out",
+                "hi_lo": "in",
+                "hi_hi": "in"
+              },
+              "interface_cards": [
+                {
+                  "$type": "AIO",
+                  "index": 4,
+                  "channels": [
+                    {
+                      "index": 0,
+                      "mode": "VIN",
+                      "signal": {
+                        "name": "AIO_Phase_A_Current"
+                      }
+                    },
+                    {
+                      "index": 1,
+                      "mode": "VIN",
+                      "signal": {
+                        "name": "AIO_Phase_B_Current"
+                      }
+                    },
+                    {
+                      "index": 2,
+                      "mode": "VIN",
+                      "signal": {
+                        "name": ""
+                      }
+                    },
+                    {
+                      "index": 3,
+                      "mode": "VIN",
+                      "signal": {
+                        "name": "AIO_ShimAdjust_Distance"
+                      }
+                    },
+                    {
+                      "index": 4,
+                      "mode": "VIN",
+                      "signal": {
+                        "name": null
+                      }
+                    },
+                    {
+                      "index": 5,
+                      "mode": "VO",
+                      "signal": {
+                        "name": "AIO_Unwind_Speed"
+                      }
+                    },
+                    {
+                      "index": 6,
+                      "mode": "VO",
+                      "signal": {
+                        "name": null
+                      }
+                    },
+                    {
+                      "index": 7,
+                      "mode": "VO",
+                      "signal": {
+                        "name": null
+                      }
+                    },
+                    {
+                      "index": 8,
+                      "mode": "VO",
+                      "signal": {
+                        "name": null
+                      }
+                    },
+                    {
+                      "index": 9,
+                      "mode": "VO",
+                      "signal": {
+                        "name": null
+                      }
+                    },
+                    {
+                      "index": 10,
+                      "mode": "VO",
+                      "signal": {
+                        "name": null
+                      }
+                    },
+                    {
+                      "index": 11,
+                      "mode": "VO",
+                      "signal": {
+                        "name": null
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "control_register": {
+                "lo": "out",
+                "mid": "out",
+                "hi_lo": "in",
+                "hi_hi": "in"
+              },
+              "interface_cards": [
+                {
+                  "$type": "thermo",
+                  "index": 5,
+                  "channels": [
+                    {
+                      "index": 0,
+                      "signal": {
+                        "name": "Thermocouple_Boards",
+                        "thermocouple_id": 2
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "board": {
+          "$type": "pcie7296",
+          "ports": [
+            {
+              "index": 0,
+              "control_register": {
+                "lo": "out",
+                "mid": "out",
+                "hi_lo": "in",
+                "hi_hi": "out"
+              },
+              "interface_cards": [
+                {
+                  "$type": "DIO",
+                  "index": 6,
+                  "rack": 1,
+                  "channels": [
+                    {
+                      "index": 0,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "SHIM TIGHTER"
+                        }
+                      }
+                    },
+                    {
+                      "index": 1,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "SHIM LOOSER"
+                        }
+                      }
+                    },
+                    {
+                      "index": 2,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "WARNING BELL"
+                        }
+                      }
+                    },
+                    {
+                      "index": 3,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "HOLE EJECT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 4,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "PLUG ENB"
+                        }
+                      }
+                    },
+                    {
+                      "index": 5,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "LUBE SOL"
+                        }
+                      }
+                    },
+                    {
+                      "index": 6,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "OIL MIST SOL"
+                        }
+                      }
+                    },
+                    {
+                      "index": 7,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "SAFETY RELAY OUT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 8,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "TFORM BRK OUT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 9,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "BFORM BRK OUT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 10,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "TTRIM BRK OUT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 11,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "BTRIM BRK OUT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 12,
+                      "module": null
+                    },
+                    {
+                      "index": 13,
+                      "module": null
+                    },
+                    {
+                      "index": 14,
+                      "module": {
+                        "part_number": "ODC5",
+                        "signal": {
+                          "name": "PLUG RESET"
+                        }
+                      }
+                    },
+                    {
+                      "index": 15,
+                      "module": {
+                        "part_number": "ODC5",
+                        "signal": {
+                          "name": "INDEX RESET"
+                        }
+                      }
+                    },
+                    {
+                      "index": 16,
+                      "module": {
+                        "part_number": "ODC5",
+                        "signal": {
+                          "name": "TFORM RESET"
+                        }
+                      }
+                    },
+                    {
+                      "index": 17,
+                      "module": {
+                        "part_number": "ODC5",
+                        "signal": {
+                          "name": "BFORM RESET"
+                        }
+                      }
+                    },
+                    {
+                      "index": 18,
+                      "module": {
+                        "part_number": "ODC5",
+                        "signal": {
+                          "name": "TTRIM RESET"
+                        }
+                      }
+                    },
+                    {
+                      "index": 19,
+                      "module": {
+                        "part_number": "ODC5",
+                        "signal": {
+                          "name": "BTRIM RESET"
+                        }
+                      }
+                    },
+                    {
+                      "index": 20,
+                      "module": null
+                    },
+                    {
+                      "index": 21,
+                      "module": null
+                    },
+                    {
+                      "index": 22,
+                      "module": null
+                    },
+                    {
+                      "index": 23,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "LUBE PRESS SW"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "control_register": {
+                "lo": "out",
+                "mid": "out",
+                "hi_lo": "out",
+                "hi_hi": "out"
+              },
+              "interface_cards": [
+                {
+                  "$type": "DIO",
+                  "index": 7,
+                  "rack": 2,
+                  "channels": [
+                    {
+                      "index": 0,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "REWIND SOL"
+                        }
+                      }
+                    },
+                    {
+                      "index": 1,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "TFROM OUT LAMP"
+                        }
+                      }
+                    },
+                    {
+                      "index": 2,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "BFORM OUT LAMP"
+                        }
+                      }
+                    },
+                    {
+                      "index": 3,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "VAC BLEED SOL"
+                        }
+                      }
+                    },
+                    {
+                      "index": 4,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "MAIN VAC SOL"
+                        }
+                      }
+                    },
+                    {
+                      "index": 5,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "BLADDER SOL"
+                        }
+                      }
+                    },
+                    {
+                      "index": 6,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "BLOWFORM SOL"
+                        }
+                      }
+                    },
+                    {
+                      "index": 7,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "TTRIM OUT LAMP"
+                        }
+                      }
+                    },
+                    {
+                      "index": 8,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "BTRIM OUT LAMP"
+                        }
+                      }
+                    },
+                    {
+                      "index": 9,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "TRIM AIR EJ"
+                        }
+                      }
+                    },
+                    {
+                      "index": 10,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "FORM AIR EJ"
+                        }
+                      }
+                    },
+                    {
+                      "index": 11,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "AUX SOL 1"
+                        }
+                      }
+                    },
+                    {
+                      "index": 12,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "AUX 2 SOL"
+                        }
+                      }
+                    },
+                    {
+                      "index": 13,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "AUX 3 SOL"
+                        }
+                      }
+                    },
+                    {
+                      "index": 14,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "CYCLE ON LAMP"
+                        }
+                      }
+                    },
+                    {
+                      "index": 15,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "SAFETY OUT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 16,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "ERROR RESET LAMP"
+                        }
+                      }
+                    },
+                    {
+                      "index": 17,
+                      "module": {
+                        "part_number": "WDT5",
+                        "signal": {
+                          "name": "WATCHDOG OUT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 18,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "FRMR GRDS OK"
+                        }
+                      }
+                    },
+                    {
+                      "index": 19,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "ROBOT EOI"
+                        }
+                      }
+                    },
+                    {
+                      "index": 20,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "KNIFE SSR ON"
+                        }
+                      }
+                    },
+                    {
+                      "index": 21,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "PLUG HTR CONT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 22,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "OVEN CLOSE ENB"
+                        }
+                      }
+                    },
+                    {
+                      "index": 23,
+                      "module": {
+                        "part_number": "OAC5",
+                        "signal": {
+                          "name": "SERVOS ENABLE"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "control_register": {
+                "lo": "in",
+                "mid": "in",
+                "hi_lo": "in",
+                "hi_hi": "in"
+              },
+              "interface_cards": [
+                {
+                  "$type": "DIO",
+                  "index": 8,
+                  "rack": 3,
+                  "channels": [
+                    {
+                      "index": 0,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "DISCONNECT ON"
+                        }
+                      }
+                    },
+                    {
+                      "index": 1,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "CONTROLS ON"
+                        }
+                      }
+                    },
+                    {
+                      "index": 2,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "CYCLE ON"
+                        }
+                      }
+                    },
+                    {
+                      "index": 3,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "FORM ON"
+                        }
+                      }
+                    },
+                    {
+                      "index": 4,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TRIM ON"
+                        }
+                      }
+                    },
+                    {
+                      "index": 5,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "MAN/AUTO MODE"
+                        }
+                      }
+                    },
+                    {
+                      "index": 6,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "OVEN ON"
+                        }
+                      }
+                    },
+                    {
+                      "index": 7,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "BLOWFORM SS"
+                        }
+                      }
+                    },
+                    {
+                      "index": 8,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "ESTOP MAIN"
+                        }
+                      }
+                    },
+                    {
+                      "index": 9,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "ESTOP NEAR REAR"
+                        }
+                      }
+                    },
+                    {
+                      "index": 10,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "ESTOP NEAR FRNT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 11,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "ESTOP FAR REAR"
+                        }
+                      }
+                    },
+                    {
+                      "index": 12,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "ESTOP FAR FRONT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 13,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "GUARD FAR FRONT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 14,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "GUARD NEAR FRNT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 15,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "GUARD NEAR REAR"
+                        }
+                      }
+                    },
+                    {
+                      "index": 16,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "GUARD FAR REAR"
+                        }
+                      }
+                    },
+                    {
+                      "index": 17,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "ROBOT GUARDS OK"
+                        }
+                      }
+                    },
+                    {
+                      "index": 18,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TOP PLAT SFTY"
+                        }
+                      }
+                    },
+                    {
+                      "index": 19,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "BOT PLAT SFTY"
+                        }
+                      }
+                    },
+                    {
+                      "index": 20,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TOP TRIM SFTY PN"
+                        }
+                      }
+                    },
+                    {
+                      "index": 21,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "OVEN SFTY PIN"
+                        }
+                      }
+                    },
+                    {
+                      "index": 22,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "ERROR RESET"
+                        }
+                      }
+                    },
+                    {
+                      "index": 23,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "SAFETY RESET"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "control_register": {
+                "lo": "in",
+                "mid": "in",
+                "hi_lo": "in",
+                "hi_hi": "in"
+              },
+              "interface_cards": [
+                {
+                  "$type": "DIO",
+                  "index": 9,
+                  "rack": 4,
+                  "channels": [
+                    {
+                      "index": 0,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "INDEX JG FWD"
+                        }
+                      }
+                    },
+                    {
+                      "index": 1,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "INDEX JG REV"
+                        }
+                      }
+                    },
+                    {
+                      "index": 2,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TOP FORM JG UP"
+                        }
+                      }
+                    },
+                    {
+                      "index": 3,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TOP FORM JG DN"
+                        }
+                      }
+                    },
+                    {
+                      "index": 4,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "BOT FORM JG DN"
+                        }
+                      }
+                    },
+                    {
+                      "index": 5,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "BOT FORM JG UP"
+                        }
+                      }
+                    },
+                    {
+                      "index": 6,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TOP TRIM JG UP"
+                        }
+                      }
+                    },
+                    {
+                      "index": 7,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TOP TRIM JG DN"
+                        }
+                      }
+                    },
+                    {
+                      "index": 8,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "BOT TRIM JG UP"
+                        }
+                      }
+                    },
+                    {
+                      "index": 9,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "BOT TRIM JG DN"
+                        }
+                      }
+                    },
+                    {
+                      "index": 10,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "SHIM TIGHT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 11,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "SHIM LOOSE"
+                        }
+                      }
+                    },
+                    {
+                      "index": 12,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "SHIM TIGHT EOT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 13,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "SHIM LOOSE EOT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 14,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "UNWIND EYE"
+                        }
+                      }
+                    },
+                    {
+                      "index": 15,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "ADD ONE CNT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 16,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "SUB ONE CNT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 17,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "RESET CNT"
+                        }
+                      }
+                    },
+                    {
+                      "index": 18,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "LOW LUBE"
+                        }
+                      }
+                    },
+                    {
+                      "index": 19,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "LOW OIL"
+                        }
+                      }
+                    },
+                    {
+                      "index": 20,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "TRIM IN PLACE"
+                        }
+                      }
+                    },
+                    {
+                      "index": 21,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "JOG PLUG UP"
+                        }
+                      }
+                    },
+                    {
+                      "index": 22,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "JOG PLUG DOWN"
+                        }
+                      }
+                    },
+                    {
+                      "index": 23,
+                      "module": {
+                        "part_number": "IAC5",
+                        "signal": {
+                          "name": "PLUG KEY ON"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "heater_map": [
+   0,1,2,1,1,2,1,1,2,1,1,
+2,1,1,2,1,1,2,1,1,2,
+1,1,1,2,2,0,0,0,0,0 
+  ],
+  "fault_map": [
+    {
+      "index": 0,
+      "mode": "GEN",
+      "fault": {
+        "name": "EMERGENCY_STOP_PB"
+      }
+    },
+    {
+      "index": 1,
+      "mode": "GEN",
+      "fault": {
+        "name": "CONTROLS_OFF"
+      }
+    },
+    {
+      "index": 2,
+      "mode": "GEN",
+      "fault": {
+        "name": "GUARD_OPEN"
+      }
+    },
+    {
+      "index": 3,
+      "mode": "GEN",
+      "fault": {
+        "name": "SHEET_ADV_SERVO_FAULT"
+      }
+    },
+    {
+      "index": 4,
+      "mode": "GEN",
+      "fault": {
+        "name": "SHEET_ADV_OVERCYCLE"
+      }
+    },
+    {
+      "index": 5,
+      "mode": "GEN",
+      "fault": {
+        "name": "VACUUM_BLEED"
+      }
+    },
+    {
+      "index": 6,
+      "mode": "GEN",
+      "fault": {
+        "name": "FORM_NOT_CLOSED"
+      }
+    },
+    {
+      "index": 7,
+      "mode": "GEN",
+      "fault": {
+        "name": "HEATER_OPEN"
+      }
+    },
+    {
+      "index": 8,
+      "mode": "GEN",
+      "fault": {
+        "name": "OVEN_NOT_FULLY_OPEN"
+      }
+    },
+    {
+      "index": 9,
+      "mode": "GEN",
+      "fault": {
+        "name": "TOP_FORM_SERVO_FAULT"
+      }
+    },
+    {
+      "index": 10,
+      "mode": "GEN",
+      "fault": {
+        "name": "BOTTOM_FORM_SERVO_FAULT"
+      }
+    },
+    {
+      "index": 11,
+      "mode": "GEN",
+      "fault": {
+        "name": "FORM_STATION_NOT_OPENING"
+      }
+    },
+    {
+      "index": 12,
+      "mode": "GEN",
+      "fault": {
+        "name": "FORM_TOOL_PINS"
+      }
+    },
+    {
+      "index": 13,
+      "mode": "GEN",
+      "fault": {
+        "name": "SHIM_SERVO_FAULT"
+      }
+    },
+    {
+      "index": 14,
+      "mode": "GEN",
+      "fault": {
+        "name": "EXTRUDER_SYNC_EYE"
+      }
+    },
+    {
+      "index": 15,
+      "mode": "GEN",
+      "fault": {
+        "name": "SERVOS_MANUAL_MODE"
+      }
+    },
+    {
+      "index": 16,
+      "mode": "GEN",
+      "fault": {
+        "name": "LUBE_PRESSURE_FAULT"
+      }
+    },
+    {
+      "index": 17,
+      "mode": "GEN",
+      "fault": {
+        "name": "SAFETY_RESET"
+      }
+    },
+    {
+      "index": 18,
+      "mode": "GEN",
+      "fault": {
+        "name": "LOW_OIL_LEVEL"
+      }
+    },
+    {
+      "index": 19,
+      "mode": "GEN",
+      "fault": {
+        "name": "BRAKE_AIR_PRESSURE_OFF"
+      }
+    },
+    {
+      "index": 20,
+      "mode": "GEN",
+      "fault": {
+        "name": "BRAKE_AIR_PRESSURE_ON"
+      }
+    },
+    {
+      "index": 21,
+      "mode": "GEN",
+      "fault": {
+        "name": "TOP_FORM_STATION_NOT_CLOSING"
+      }
+    },
+    {
+      "index": 22,
+      "mode": "GEN",
+      "fault": {
+        "name": ""
+      }
+    },
+    {
+      "index": 23,
+      "mode": "GEN",
+      "fault": {
+        "name": "BOTTOM_FORM_NOT_OPENING"
+      }
+    },
+    {
+      "index": 24,
+      "mode": "GEN",
+      "fault": {
+        "name": "LOAD_MODE"
+      }
+    },
+    {
+      "index": 25,
+      "mode": "GEN",
+      "fault": {
+        "name": "FORM_TOOL_PINS"
+      }
+    },
+    {
+      "index": 26,
+      "mode": "GEN",
+      "fault": {
+        "name": "TRIM_TOOL_IN_PLACE"
+      }
+    },
+    {
+      "index": 27,
+      "mode": "GEN",
+      "fault": {
+        "name": "THERMOCOUPLE_OPEN"
+      }
+    },
+    {
+      "index": 28,
+      "mode": "GEN",
+      "fault": {
+        "name": "MAIN_DISCONNECT_OFF"
+      }
+    },
+    {
+      "index": 29,
+      "mode": "GEN",
+      "fault": {
+        "name": "SHIM_TIGHT_POSITION"
+      }
+    },
+    {
+      "index": 30,
+      "mode": "GEN",
+      "fault": {
+        "name": "SHIM_LOOSE_POSITION"
+      }
+    },
+    {
+      "index": 31,
+      "mode": "GEN",
+      "fault": {
+        "name": "BLOWFORM_SWITCH_OFF"
+      }
+    },
+    {
+      "index": 0,
+      "mode": "GRD",
+      "fault": {
+        "name": "MAIN_CONTROL_ESTOP"
+      }
+    },
+    {
+      "index": 1,
+      "mode": "GRD",
+      "fault": {
+        "name": "NEAR_REAR_ESTOP"
+      }
+    },
+    {
+      "index": 2,
+      "mode": "GRD",
+      "fault": {
+        "name": "NEAR_FRONT_ESTOP"
+      }
+    },
+    {
+      "index": 3,
+      "mode": "GRD",
+      "fault": {
+        "name": "FAR_REAR_ESTOP"
+      }
+    },
+    {
+      "index": 4,
+      "mode": "GRD",
+      "fault": {
+        "name": "FAR_FRONT_ESTOP"
+      }
+    },
+    {
+      "index": 5,
+      "mode": "GRD",
+      "fault": {
+        "name": "FAR_FRONT_GUARD"
+      }
+    },
+    {
+      "index": 6,
+      "mode": "GRD",
+      "fault": {
+        "name": "NEAR_FRONT_GUARD"
+      }
+    },
+    {
+      "index": 7,
+      "mode": "GRD",
+      "fault": {
+        "name": "NEAR_REAR_GUARD"
+      }
+    },
+    {
+      "index": 8,
+      "mode": "GRD",
+      "fault": {
+        "name": "FAR_REAR_GUARD"
+      }
+    },
+    {
+      "index": 9,
+      "mode": "GRD",
+      "fault": {
+        "name": "ROBOT_GUARDS"
+      }
+    },
+    {
+      "index": 10,
+      "mode": "GRD",
+      "fault": {
+        "name": "TOP_FORM_PIN"
+      }
+    },
+    {
+      "index": 11,
+      "mode": "GRD",
+      "fault": {
+        "name": "BOTTOM_FORM_PIN"
+      }
+    },
+    {
+      "index": 12,
+      "mode": "GRD",
+      "fault": {
+        "name": "TOP_TRIM_PIN"
+      }
+    },
+    {
+      "index": 13,
+      "mode": "GRD",
+      "fault": {
+        "name": "OVEN_PIN"
+      }
+    },
+    {
+      "index": 14,
+      "mode": "GRD",
+      "fault": {
+        "name": "LOW_OIL_DETECT"
+      }
+    },
+    {
+      "index": 15,
+      "mode": "GRD",
+      "fault": {
+        "name": "LOW_LUBE_DETECT"
+      }
+    }
+  ]
+}
