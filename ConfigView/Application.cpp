@@ -1675,9 +1675,9 @@ void Application::showChild_Output_IoGroupMismatch()
                 ImGui::TableSetColumnIndex(2);
                 ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, ImGui::GetColorU32(ImVec4(1.0f, 1.0f, 1.0f, 0.0f)));
                 std::string tempPartNums = "";
-                if (channel.currentIO == configFile.CReg_In)
+                if (channel.currentIO == configFile.CReg_Out)
                     tempPartNums = configFile.PartNumber_toStr[configFile.Part_IAC5] + ", " + configFile.PartNumber_toStr[configFile.Part_IDC5];
-                else if (channel.currentIO == configFile.CReg_Out)
+                else if (channel.currentIO == configFile.CReg_In)
                     tempPartNums = configFile.PartNumber_toStr[configFile.Part_OAC5] +
                     ", " + configFile.PartNumber_toStr[configFile.Part_ODC5] +
                     ", " + configFile.PartNumber_toStr[configFile.Part_WD5];
@@ -1743,7 +1743,7 @@ void Application::showChild_boardInfo(int board_inx)
         tableFlags |= ImGuiTableFlags_BordersV;
     }
 
-    ImGui::BeginChild(header_thisCard.c_str(), ImVec2(0.0f, 0.0f), ImGuiChildFlags_Borders | ImGuiChildFlags_AutoResizeY);
+    ImGui::BeginChild(header_thisCard.c_str(), ImVec2(0.0f, 0.0f), ImGuiChildFlags_Borders | ImGuiChildFlags_AutoResizeY | ImGuiChildFlags_NavFlattened);
 
     // ----- ----- Card View Table ----- -----
     if (ImGui::BeginTable("CardDetailView", 4, tableFlags)) {
