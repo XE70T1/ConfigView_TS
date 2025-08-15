@@ -19,25 +19,23 @@ namespace FileUtils
     
 #pragma region Defined Variables
 
-    constexpr int FONT_KARLA_REGULAR = 0;       // Constant For Font 'Karla_Regular' 
-    constexpr int IMAGE_PI_LOGO = 1;            // Constant For Image 'PI_Logo.png'
-    constexpr int IO_BACKGROUND = 2;            // Constant For Image 'helpback.png' IO-Screen Background
-    constexpr int USER_SETTINGS = 3;            // Constant For JSON-File 'UserSettings.json'
-    constexpr int IO_SIGNAL_STR = 4;            // Constant For JSON-File 'IOSignalStrings.json'
-    //constexpr int IMAGE_INFO_BACK = 5;          // Constant For Image 'SchemBack_one.png'
+    constexpr int FONT_KARLA_REGULAR = 0;       // Constant For Font        'Karla_Regular' 
+    constexpr int IMAGE_PI_LOGO = 1;            // Constant For Image       'PI_Logo.png'
+    constexpr int IO_BACKGROUND = 2;            // Constant For Image       'helpback.png' IO-Screen Background
+    constexpr int USER_SETTINGS = 3;            // Constant For JSON-File   'UserSettings.json'
+    constexpr int IO_SIGNAL_STR = 4;            // Constant For JSON-File   'IOSignalStrings.json'
+    constexpr int IMAGE_PCIEBOARD = 5;          // Constant For Image       'PcieBoardOutline.png'
 
     // Defined Filepaths
     static const char* fp_karla_regular = "\\ConfigView\\Vendor\\Karla_Regular_Font.ttf";       // Font Filepath:   'Karla_Regular'
     static const char* fp_companyLogo   = "\\ConfigView\\Images\\PI_Logo_Long.png";             // PNG Filepath:    'PI_Logo_Short.png'
     static const char* fp_ioBackground  = "\\ConfigView\\Images\\helpback.png";                 // PNG Filepath:    'helpback.png'
+    static const char* fp_pcieBoardOutline = "\\ConfigView\\Images\\PcieBoardOutline.png";      // PNG Filepath:    'PcieBoardOutline.png'
     //static const char* fp_infoBack = "\\ConfigView\\Images\\SchemBack_one.png";                 // PNG Filepath:    'SchemBack_one.png'
     static const char* fp_userSettings = "\\ConfigView\\DataStorage\\UserSettings.json";        // JSON Filepath:   'UserSettings.json'
     static const char* fp_ioSignalStrings = "\\ConfigView\\DataStorage\\IOSignalStrings.json";  // JSON Filepath:   'IOSignalStrings.json'
 
-    //  "C:\\Users\\tschultz\\Documents\\InternTrentsWork\\EE-ConfigApplication\\Projects\\ImGui_Cplus_App\\ConfigView\\ConfigView\\Images\\PI_Logo_Short.png"      // hover image...
-    //  "C:\\Users\\tschultz\\Documents\\InternTrentsWork\\EE-ConfigApplication\\Projects\\ImGui_Cplus_App\\ConfigView\\ConfigView\\Images\\PI_Logo.png"            // filepath to preview.
-    //  "C:\\Users\\tschultz\\Documents\\InternTrentsWork\\EE-ConfigApplication\\Projects\\ImGui_Cplus_App\\ConfigView\\ConfigView\\Images\\PI_Logo_Long.png" 
-
+    
 #pragma endregion
 
     // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 

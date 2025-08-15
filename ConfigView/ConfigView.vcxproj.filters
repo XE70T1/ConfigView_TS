@@ -51,9 +51,6 @@
     <ClCompile Include="Settings.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Schematic.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Vendor\ImGui\imconfig.h">
@@ -92,10 +89,13 @@
     <ClInclude Include="Settings.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Schematic.h">
+    <ClInclude Include="CfgStrings.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="CfgStrings.h">
+    <ClInclude Include="resource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="resource1.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -120,5 +120,19 @@
     <Image Include="Images\PI_Logo_Short.png">
       <Filter>Resource Files</Filter>
     </Image>
+    <Image Include="Images\PcieBoardOutline.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Images\ApplicationLogo.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="icon1.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Resource.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
   </ItemGroup>
 </Project>

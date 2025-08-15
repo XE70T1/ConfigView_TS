@@ -89,6 +89,7 @@ public:
 	void openFileDialog();
 	void openFile(std::string filePath);
 	void updateFile();
+	void updatePair_SignalPartNum(std::string signal, std::string original_partNum, std::string new_partNum);
 
 	const nlohmann::ordered_json&	getJson() const;
 	nlohmann::ordered_json&			getJsonRef();
@@ -98,6 +99,7 @@ public:
 	std::string			getFilePath();
 	std::string				get_racksOnBoard_str(int card_inx);
 	std::vector<int>		get_racksOnBoard_vec(int card_inx);
+	std::vector<int>	get_signalIndecies(std::string signal, std::string part);
 
 	bool		isSignalDuplicate(std::string signal_name, std::string part_num, int rackNum, int channelNum);
 	void		checkForDuplicateSignals();

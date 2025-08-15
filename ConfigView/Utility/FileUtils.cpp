@@ -60,6 +60,8 @@ const char* FileUtils::GetFilePath(int this_file)
             root_path += fp_userSettings;   break;      // JSON:    UserSettings.json
         case IO_SIGNAL_STR:
             root_path += fp_ioSignalStrings;   break;   // JSON:    IOSignalStrings.json
+        case IMAGE_PCIEBOARD:
+            root_path += fp_pcieBoardOutline;   break;  // JSON:    PcieBoardOutline.png
         default:
             root_path = "";   break;                    // Default (Empty) Filepath
     }

@@ -7,6 +7,10 @@
 #include <string>
 
 // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
+// PACKAGE/3RD-PARTY HEADERS
+#include <nlohmann/json.hpp>
+
+// ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
 #pragma endregion
 
 /*
@@ -47,6 +51,7 @@ namespace CfgStr	// Configuration File Strings :	Key, Value Names.
 
 		static const char* signal = "signal";
 		static const char* module = "module";
+		static const char* mode = "mode";
 
 		static const char* part_number = "part_number";
 		static const char* name = "name";
@@ -114,3 +119,67 @@ namespace SignalStr
 	} // End - SignalStr::Value
 
 } // End -	SignalStr{}
+
+namespace CfgSection
+{
+	// --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- 
+	// Motherboard -> Slots Array
+	static const nlohmann::json motherboard = {
+		{CfgStr::Key::slots, nullptr}
+	};
+
+
+
+	// --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- 
+	// Interface Card -> Channel
+	static const nlohmann::json iface_card = {
+		{CfgStr::Key::interface_cards, {
+			{CfgStr::Key::type, nullptr},
+			{CfgStr::Key::index, nullptr},
+			{CfgStr::Key::channels, nullptr}
+		}}
+	};
+
+
+	// Interface-Card:	DIO Channel
+	static const nlohmann::json DIO_module = {
+		{ CfgStr::Key::part_number, nullptr },
+		{ CfgStr::Key::signal, {
+			{ CfgStr::Key::name, nullptr}
+		}}
+	};
+	static const nlohmann::json DIO_chnnl = {
+		{ CfgStr::Key::index, nullptr},
+		{ CfgStr::Key::module, CfgSection::DIO_module }
+	};
+
+
+	// Interface-Card:	AIO Channel
+	static const nlohmann::json AIO_chnnl = {
+		{CfgStr::Key::index, nullptr},
+		{CfgStr::Key::mode, nullptr},
+		{CfgStr::Key::signal, {
+			{CfgStr::Key::name, nullptr}
+		}}
+	};
+
+
+	// Interface-Card:	Oven/Servo Channel
+	static const nlohmann::json OS_chnnl = {
+		{CfgStr::Key::index, nullptr},
+		{CfgStr::Key::signal, {
+			{CfgStr::Key::name, nullptr}
+		}}
+	};
+
+
+	// Interface-Card:	Thermocouple Channel
+	static const nlohmann::json thermo_chnnl = {
+		{CfgStr::Key::index, nullptr},
+		{CfgStr::Key::signal, {
+			{CfgStr::Key::name, nullptr},
+			{CfgStr::Key::thermocouple_id, nullptr}
+		}}
+	};
+
+}

@@ -22,6 +22,8 @@
 // LOCAL HEADERS
 #include "Utility/FileUtils.h"  // File For Handling File    Utility Operations
 #include "Application.h"              // File For Handling Page/Pane Displaying Functionality.
+#include "resource.h"
+#include "resource1.h"
 
 // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
 #pragma endregion
@@ -74,7 +76,7 @@ ImFont* header_defaultFont;			// Default Header Font OBJ ( Font And Size )
 
 
 // Main code
-int main(int, char**)
+int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
     int winPos_x = 0;   int winPos_y = 0;
     int winSize_x = 0;  int winSize_y = 0;
@@ -91,13 +93,30 @@ int main(int, char**)
         winSize_y = CW_USEDEFAULT;
     }
 
+    // --- --- --- --- --- --- --- 
     // Create application window
-    //ImGui_ImplWin32_EnableDpiAwareness();
-    WNDCLASSEXW wc = { sizeof(wc), CS_CLASSDC, WndProc, 0L, 0L, GetModuleHandle(nullptr), nullptr, nullptr, nullptr, nullptr, L"ConfigManager", nullptr };
+
+    WNDCLASSEXW wc = {};
+    wc.cbSize = sizeof(wc);
+    wc.style = CS_CLASSDC;
+    wc.lpfnWndProc = WndProc;
+    wc.hInstance = hInstance;
+    wc.lpszClassName = L"ConfigManager";
+
+    // ADD THESE TWO LINES TO LOAD YOUR ICON:
+    wc.hIcon = LoadIcon(wc.hInstance, MAKEINTRESOURCE(IDI_ICON1));    // Large icon (title bar/taskbar)
+    wc.hIconSm = LoadIcon(wc.hInstance, MAKEINTRESOURCE(IDI_ICON1));  // Small icon (alt-tab)
+
+    // Rest remain default/null:
+    wc.hCursor = nullptr;
+    wc.hbrBackground = nullptr;
+    wc.lpszMenuName = nullptr;
+    wc.hIconSm = wc.hIcon;
+
     ::RegisterClassExW(&wc);
-    //HWND hwnd = ::CreateWindowW(wc.lpszClassName, L"Configuration Manager", WS_OVERLAPPEDWINDOW, 500, 100, 2050, 1100, nullptr, nullptr, wc.hInstance, nullptr);
-    //HWND hwnd = ::CreateWindowW(wc.lpszClassName, L"Configuration Manager", WS_OVERLAPPEDWINDOW, 0, 0, 2050, 1100, nullptr, nullptr, wc.hInstance, nullptr);
-    HWND hwnd = ::CreateWindowW(wc.lpszClassName, L"Configuration Manager", WS_OVERLAPPEDWINDOW, winPos_x, winPos_y, winSize_x, winSize_y, nullptr, nullptr, wc.hInstance, nullptr);
+    // --- --- --- --- --- --- --- 
+    
+    HWND hwnd = ::CreateWindowW(wc.lpszClassName, L"Configuration File Manager", WS_OVERLAPPEDWINDOW, winPos_x, winPos_y, winSize_x, winSize_y, nullptr, nullptr, wc.hInstance, nullptr);
 
 
     // Initialize Direct3D
@@ -150,7 +169,6 @@ int main(int, char**)
         style.FramePadding.x = 1;
         style.FramePadding.y = 1;
     }
-    //style.FrameBorderSize = 1.0f;
 
     // Setup Platform/Renderer backends
     ImGui_ImplWin32_Init(hwnd);
@@ -243,15 +261,6 @@ int main(int, char**)
 
         // APPLICATION CODE : END                                                       ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** 
 
-        //if (application.GetDevModeFlag()) {                                     // 1.   Default Demo Window : Potentially turn this into the dev options window?
-        //    {
-        //        ImGui::Begin("Hello, world!");                                  // Create a window called "Hello, world!" and append into it.
-        //        ImGui::Checkbox("ImGui  Demo Window", &show_demo_window);       // Edit bools storing our window open/close state
-        //        //ImGui::Checkbox("Configuration File Viewer", &show_application_window);     // Application open/close state - DEBUG
-
-        //        ImGui::End();
-        //    }
-        //}
         
         
 

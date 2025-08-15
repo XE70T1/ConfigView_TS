@@ -98,6 +98,7 @@ void Application::ShowConfigurationViewer(bool* app_open)
 
         show_Info(app_open);
         show_fileView(app_open);
+        show_BoardsView(app_open);
         show_IoRacksView(app_open);
         show_outputView(app_open);
 
@@ -108,7 +109,8 @@ void Application::ShowConfigurationViewer(bool* app_open)
             }
         }
 
-        if (configFile.isLoaded() && appSettings.get_boardDetailsState(false)) show_boardPortsView(app_open);
+        if (configFile.isLoaded() && appSettings.get_boardDetailsState(false)) 
+            show_boardPortsView(app_open);
     }
     return;
 }
@@ -227,7 +229,7 @@ void Application::show_fileView(bool* p_open)
 
     // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
 
-#pragma region Private  - Display Board-Ports View
+#pragma region Private  - Display Board-Ports Info View
 
 /**
 *	@brief  This Function handles displaying a more detailed
@@ -314,7 +316,47 @@ void Application::show_IoRacksView(bool* p_open)
 
         // ----- ----- End Rack Displays ----- -----
 
-        //if (appSettings.get_IO_colorKeyState() && configFile.isLoaded())  showChild_Info_colorKey();
+        ImGui::End();
+    }
+    return;
+}
+
+#pragma endregion
+
+    // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
+
+#pragma region Private  - Show Boards View
+
+/**
+*	@brief  This Function handles displaying the Boards viewer.
+*   @brief  This Page allows the user to view and edit the boards
+*           that are read in from the configuration file and the 
+*           interface card OBJ for each board port.
+*
+*   @param  *p_open:    'state'
+*/
+void Application::show_BoardsView(bool* p_open)
+{
+    if (p_open)
+    {
+        if (opt_noClose) p_open = NULL;
+
+        ImGui::SetNextWindowPos(c_viewer, ImGuiCond_FirstUseEver);
+        ImGui::SetNextWindowSize(s_viewer, ImGuiCond_FirstUseEver);
+
+        ImGui::Begin("Pcie Boards", p_open, general_windowFlags | ImGuiWindowFlags_HorizontalScrollbar);
+
+        
+        int cardInfo_inx = 0;
+        for (auto& board : configFile.cardInfoArray) 
+        {
+            if (board.type != configFile.NotSet)
+            {
+                showChild_Boards_boardEditor(cardInfo_inx);
+                ImGui::SameLine();
+            }
+            cardInfo_inx++;
+        }
 
 
         ImGui::End();
@@ -346,22 +388,31 @@ void Application::show_outputView(bool* p_open)
 
         ImGui::Begin("Output View", p_open, general_windowFlags);
 
-        if (configFile.flag_signalDuplicate) {
-            showChild_Output_duplicateSignal();
-            ImGui::SameLine();
-        }
-        if (configFile.flag_signalPartNum_mismatch) {
-            showChild_Output_partMismatch();
-            ImGui::SameLine();
-        }
-        if (configFile.hasByteFlip()) {
-            showChild_Output_bitByteFlip();
-            ImGui::SameLine();
-        }
-        if (configFile.InOutMismatch) {
+
+        if (configFile.InOutMismatch)                   // --- In/Out Mismatch 
+        {
             showChild_Output_IoGroupMismatch();
             ImGui::SameLine();
         }
+
+        if (configFile.flag_signalPartNum_mismatch)     // --- Signal/PartNumber Mismatch 
+        {
+            showChild_Output_partMismatch();
+            ImGui::SameLine();
+        }
+
+        if (configFile.flag_signalDuplicate)            // --- Duplicate Signals 
+        {
+            showChild_Output_duplicateSignal();
+            ImGui::SameLine();
+        }
+
+        if (configFile.hasByteFlip())                   // --- Byte Flip 
+        {
+            showChild_Output_bitByteFlip();
+            ImGui::SameLine();
+        }
+
 
         ImGui::End();
     }
@@ -479,11 +530,11 @@ void Application::show_appMenu()
 
         ImGui::Separator();
 
-        if (ImGui::BeginMenu("Dark/Light Mode")) {
+        /*if (ImGui::BeginMenu("Dark/Light Mode")) {
             if (ImGui::MenuItem("Dark-Mode",  "", (appSettings.getDisplayMode() == appSettings.DARK_MODE)))     {   appSettings.setDisplayMode(appSettings.DARK_MODE);  }
             if (ImGui::MenuItem("Light-Mode", "", (appSettings.getDisplayMode() == appSettings.LIGHT_MODE)))    {   appSettings.setDisplayMode(appSettings.LIGHT_MODE); }
             ImGui::EndMenu();
-        }
+        }*/
         if (ImGui::MenuItem("Enable DEV-Settings", "", appSettings.getDevMode())) {
             if (appSettings.getDevMode()) appSettings.setDevMode(false);
             else appSettings.setDevMode(true);
@@ -505,6 +556,13 @@ void Application::show_appMenu()
             ImGui::Separator();
 
             if (ImGui::MenuItem("Close File")) configFile.Reset(true);
+
+            if (ImGui::BeginMenu("Dark/Light Mode")) {
+                if (ImGui::MenuItem("Dark-Mode", "", (appSettings.getDisplayMode() == appSettings.DARK_MODE))) { appSettings.setDisplayMode(appSettings.DARK_MODE); }
+                if (ImGui::MenuItem("Light-Mode", "", (appSettings.getDisplayMode() == appSettings.LIGHT_MODE))) { appSettings.setDisplayMode(appSettings.LIGHT_MODE); }
+                ImGui::EndMenu();
+            }
+
             ImGui::MenuItem("Lib. Demo Window", NULL, &DEV_DEMO_FLAG);
 
             ImGui::Separator();
@@ -636,7 +694,7 @@ void Application::showChild_Info_localMachine()
 
 
 
-    ImGui::PopStyleVar();   // FramePadding     (4.0f)
+    ImGui::PopStyleVar();   // FramePadding     (4, 1)
 
 
     ImGui::PushStyleColor(ImGuiCol_Button, clr_orange1_2);
@@ -1289,10 +1347,10 @@ void Application::showChild_IO_rack(int board_inx, int port_inx)
 
             try {
                 configFile.updateFile();
-                OutputDebugStringA("\n SUCCESS, Updated Json File Successfully:\n\t\Success At -> Application::showChild_IO_rack(...) \"Button(Save Changes)\"\n");
+                OutputDebugStringA("\n SUCCESS, Updated Json File Successfully:\n\t\t Success At -> Application::showChild_IO_rack(...) \"Button(Save Changes)\"\n");
             }
             catch (const std::exception& e) {
-                OutputDebugStringA("\n ERROR, Failed To Update Json File:\n\t\tFailed At -> Application::showChild_IO_rack(...) \"Button(Save Changes)\"\n");
+                OutputDebugStringA("\n ERROR, Failed To Update Json File:\n\t\t Failed At -> Application::showChild_IO_rack(...) \"Button(Save Changes)\"\n");
             }
             newValues = false;
         }
@@ -1307,6 +1365,114 @@ void Application::showChild_IO_rack(int board_inx, int port_inx)
 
     ImGui::EndChild();
     
+    return;
+}
+
+#pragma endregion
+
+    // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
+
+#pragma region Private  - Child Window: (Boards)    Individual Board Details/Editor
+
+/**
+*	@brief  Display a child window within the "Board Editor View" pane.
+*   @brief  Each child window will represent one Pcie board and its 
+*           respective information.
+*   
+*   @param  board_inx:  Index of the board in configFile.cardInfoArray[]
+*/
+void Application::showChild_Boards_boardEditor(int board_inx)
+{
+    std::string boardName = "Board: " +
+        configFile.CardType_toStr[configFile.cardInfoArray[board_inx].type] +
+        " (" + std::to_string(configFile.cardInfoArray[board_inx].index) + ")";
+
+    ImGuiChildFlags childWinFlags = 0;
+    //childWinFlags |= ImGuiChildFlags_FrameStyle;
+    childWinFlags |= ImGuiChildFlags_NavFlattened;
+
+    ImGuiWindowFlags genWinFlags = 0;
+    genWinFlags |= ImGuiWindowFlags_NoBackground;
+    genWinFlags |= ImGuiWindowFlags_NoScrollbar;
+    genWinFlags |= ImGuiWindowFlags_NoScrollWithMouse;
+
+    ImGui::BeginChild(boardName.c_str(), ImVec2(400.0f, 580.0f), childWinFlags, genWinFlags);
+
+    if (texture_PcieBoard) ImGui::Image((ImTextureID)texture_PcieBoard, ImVec2(ImGui::GetContentRegionAvail().x, ImGui::GetContentRegionAvail().y));
+
+    ImGui::SetCursorPos(ImVec2(130, 10));
+    ImGui::PushFont(RackHeader_defaultFont);
+    ImGui::TextColored(ImVec4(0.0f, 0.0f, 0.0f, 1.0f), boardName.c_str());
+    ImGui::PopFont();
+
+
+    // need condition for if the board is of type Pcie144, since 144's port '1.1' is placed above the board.
+    float y_zero = 60.0f;
+    float y_one = 140.0f;
+    float y_two = 380.0f;
+
+    float pos_increment = 50.0f;
+    ImVec4 white = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
+    ImVec4 white2 = ImVec4(1.0f, 1.0f, 1.0f, 0.40f);
+
+    float ports_up_top = 0.0f;
+    if (configFile.cardInfoArray[board_inx].type == configFile.Card_Pcie144)
+        ports_up_top = 4.0f;
+    else if (configFile.cardInfoArray[board_inx].type == configFile.Card_Pcie7296)
+        ports_up_top = 2.0f;
+
+
+    ImGui::PushFont(RackHeader_defaultFont);
+    ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, 1.0f);                   // Frame Boarder
+    ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(4, 1));              // Frame Padding
+    ImGui::PushStyleColor(ImGuiCol_Border, ImVec4(0.0f, 0.0f, 0.0f, 1.0f));     // Frame Colors ...
+    ImGui::PushStyleColor(ImGuiCol_Button, white);
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, white2);
+    ImGui::PushStyleColor(ImGuiCol_ButtonActive, white);
+
+    ImGuiStyle& style = ImGui::GetStyle();
+    static ImGuiStyle saved_style = ImGui::GetStyle();
+    style.ButtonTextAlign = ImVec2(0.0f, 0.50f);
+
+
+    ImVec2 cursor_pos = ImVec2(75.0f, 0.0f);
+    float port_num = board_inx + 1.1f;
+    float i = 0.0f;
+    for (auto& port : configFile.cardInfoArray[board_inx].portInfo)
+    {
+        if (configFile.cardInfoArray[board_inx].type == configFile.Card_Pcie144) 
+        {
+            if (i == 0.0f)  cursor_pos.y = y_zero;
+            else            cursor_pos.y = y_one + (pos_increment * (i - 1.0f));
+        }
+        else {
+            cursor_pos.y = y_one + (pos_increment * i);
+        }
+        
+        if (i >= ports_up_top)  cursor_pos.y = y_two + (pos_increment * (i - (ports_up_top - 1.0f)));
+
+        ImGui::SetCursorPos(cursor_pos);
+        
+        std::ostringstream oss;
+        oss << std::fixed << std::setprecision(1) << port_num;
+        std::string port_label = "Port " + oss.str() + " - " + port.label_port;
+
+        ImGui::Button(port_label.c_str(), ImVec2(270.0f, 30.0f));
+
+        port_num += 0.1f;
+        i++;
+    }
+
+    style = saved_style;
+
+    ImGui::PopStyleColor(4);    // Button Colors
+    ImGui::PopStyleVar();       // FramePadding     (4, 1)
+    ImGui::PopStyleVar();       // FrameBorderSize  (1.0f)
+    ImGui::PopFont();
+
+
+    ImGui::EndChild();
+
     return;
 }
 
@@ -1332,7 +1498,7 @@ void Application::showChild_Output_duplicateSignal()
 
     ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.711f, 0.711f, 0.711f, 0.45f));
     ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, 5.0f);
-    ImGui::PushStyleVar(ImGuiStyleVar_ScrollbarSize, 10.0f);
+    ImGui::PushStyleVar(ImGuiStyleVar_ScrollbarSize, 12.0f);
 
     float maxHeight = ImGui::GetContentRegionAvail().y;
     ImGui::SetNextWindowSizeConstraints(ImVec2(0.0f, 0.0f), ImVec2(FLT_MAX, maxHeight));
@@ -1439,7 +1605,7 @@ void Application::showChild_Output_duplicateSignal()
     ImGui::PopFont();
 
     ImGui::EndChild();
-    ImGui::PopStyleVar();           // ScrollBarSize (10.0)
+    ImGui::PopStyleVar();           // ScrollBarSize (12.0)
     ImGui::PopStyleVar();           // Child Rounding (0.5)
     ImGui::PopStyleColor();         // Background Color : Child Window
 
@@ -1450,7 +1616,7 @@ void Application::showChild_Output_duplicateSignal()
 
     // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
 
-#pragma region Private  - Child Window: (Output)    Json File PartNumber Mis-Match
+#pragma region Private  - Child Window: (Output)    Json File -> Signal PartNumber MisMatch
 
 /**
 *	@brief  Call this function to display an error message regarding a 
@@ -1467,7 +1633,7 @@ void Application::showChild_Output_partMismatch()
 
     ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.711f, 0.711f, 0.711f, 0.45f));
     ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, 5.0f);
-    ImGui::PushStyleVar(ImGuiStyleVar_ScrollbarSize, 10.0f);
+    ImGui::PushStyleVar(ImGuiStyleVar_ScrollbarSize, 12.0f);
 
     float maxHeight = ImGui::GetContentRegionAvail().y;
     ImGui::SetNextWindowSizeConstraints(ImVec2(0.0f, 0.0f), ImVec2(FLT_MAX, maxHeight));
@@ -1475,7 +1641,7 @@ void Application::showChild_Output_partMismatch()
     ImGui::BeginChild("Output-SignalPartMismatch", ImVec2(0.0f, 0.0f), childWinFlags, ImGuiWindowFlags_None);
 
     ImGui::PushFont(header_defaultFont);
-    ImGui::SeparatorText("Signal-PartNum Mismatch");
+    ImGui::SeparatorText("Signal-Part Mismatch");
     ImGui::PopFont();
 
     /*
@@ -1488,15 +1654,118 @@ void Application::showChild_Output_partMismatch()
     *       - BUTTON/S: have a button to apply correct parts for either individual or all mismatches.
     */
 
-    for (const auto& mismatch : configFile.mismatch_signalPartNum) 
-    {
-        ImGui::Separator();
-        ImGui::Indent(); ImGui::Text(mismatch.signal_name.c_str()); ImGui::Unindent();
-        ImGui::Text("Current: "); ImGui::SameLine(); ImGui::Text(mismatch.partNum_cfg.c_str());
-        ImGui::Text("Correct: "); ImGui::SameLine(); ImGui::Text(mismatch.partNum_correct.c_str());
-    }
+    // ----- ----- ----- ----- ----- ----- 
+    // ----- ----- Start Table ----- -----
+    
+    ImGuiTableFlags tableFlags = 0;
+    tableFlags |= ImGuiTableFlags_BordersH;
+    tableFlags |= ImGuiTableFlags_BordersV;
+    tableFlags |= ImGuiTableFlags_NoHostExtendX;
 
-    // TODO:    Create buttons to allow the user to update the signal's part-Number to the correct value.
+    // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
+    // ----- ----- -----  Table : Non-Nested (Outer)   ----- ----- ----- ----- 
+    if (ImGui::BeginTable("SignalPartNumMismatch-OuterTable", 1, tableFlags))
+    {
+        ImGui::TableSetupColumn("SigPart-MismatchInfo", ImGuiTableColumnFlags_WidthFixed, 0.0);
+
+        bool newValues = false;
+        int ID = 0;
+
+        for (const auto& mismatch : configFile.mismatch_signalPartNum)
+        {
+            ImGui::TableNextRow();
+            ImGui::TableSetColumnIndex(0);
+
+            ImGui::SameLine();
+            ImGui::PushFont(header_defaultFont);
+            ImGui::Indent();    ImGui::Indent();
+            ImGui::Text(mismatch.signal_name.c_str());
+            ImGui::Unindent();  ImGui::Unindent();
+            ImGui::PopFont();
+
+
+            // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
+            // ----- ----- ----- Table : Nested (Inner)  ----- ----- ----- ----- ----- 
+            if (ImGui::BeginTable("SignalPartNumMismatch-InnerTable", 3, tableFlags))
+            {
+                ImGui::TableSetupColumn(" Label ", ImGuiTableColumnFlags_WidthFixed, 40);
+                ImGui::TableSetupColumn(" Part-Num ", ImGuiTableColumnFlags_WidthFixed, 40);
+                ImGui::TableSetupColumn(" Pt-Color ", ImGuiTableColumnFlags_WidthFixed, 15);
+                // ----- End Table Headers -----
+
+                ImVec4 current_color, correct_color;
+                current_color = get_partNumberColor(mismatch.partNum_cfg);  current_color.w = 1.0f;
+                correct_color = get_partNumberColor(mismatch.partNum_correct);  correct_color.w = 1.0f;
+
+                ImGui::TableNextRow();
+
+                ImGui::TableSetColumnIndex(0);
+                ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, 
+                    ImGui::GetColorU32(ImVec4(clr_darkNavy_V4.x, clr_darkNavy_V4.y, clr_darkNavy_V4.z, 0.4f)));
+                ImGui::Text("Current"); 
+
+                ImGui::TableSetColumnIndex(1);
+                ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, ImGui::GetColorU32(ImVec4(1.0f, 1.0f, 1.0f, 0.0f)));
+                ImGui::Text(mismatch.partNum_cfg.c_str());
+
+                ImGui::TableSetColumnIndex(2);
+                ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, ImGui::GetColorU32(current_color));
+
+
+                ImGui::TableNextRow();
+
+                ImGui::TableSetColumnIndex(0);
+                ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, 
+                    ImGui::GetColorU32(ImVec4(clr_darkNavy_V4.x, clr_darkNavy_V4.y, clr_darkNavy_V4.z, 0.4f)));
+                ImGui::Text("Correct");
+
+                ImGui::TableSetColumnIndex(1);
+                ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, ImGui::GetColorU32(ImVec4(1.0f, 1.0f, 1.0f, 0.0f)));
+                ImGui::Text(mismatch.partNum_correct.c_str());
+
+                ImGui::TableSetColumnIndex(2);
+                ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, ImGui::GetColorU32(correct_color));
+
+
+                ImGui::EndTable();  // Inner Table
+            }
+            // ----- ----- -----   END : Table (Inner)   ----- ----- ----- ----- ----- 
+            // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
+
+            ImGui::PushID(ID);                                              // ID-Button
+            ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, 1.0f);       // FrameBorderSize
+            ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(4, 1));  // FramePadding
+
+            ImGui::SameLine();
+            if (ImGui::Button("Update\nPart-#", ImVec2(55.0f, 40)))
+            {
+                configFile.updatePair_SignalPartNum(mismatch.signal_name, mismatch.partNum_cfg, mismatch.partNum_correct);
+                newValues = true;
+            }
+
+            ImGui::PopStyleVar();   // FramePadding     (4, 1)
+            ImGui::PopStyleVar();   // FrameBorderSize  (1.0f)
+            ImGui::PopID();         // ID-Button
+
+            ID++;
+        }   // END - For Loop
+
+        if (newValues)
+        {
+            try {
+                configFile.updateFile();
+                OutputDebugStringA("\n SUCCESS, Updated Json File Successfully:\n\t\t Success At -> Application::showChild_Output_partMismatch(...)\n\t\t Function Call: \"updateFile()\"");
+            }
+            catch (const std::exception& e) {
+                OutputDebugStringA("\n ERROR, Failed To Update Json File:\n\t\t Failed At -> Application::showChild_Output_partMismatch(...)\n\t\t Function Call: \"updateFile()\"");
+            }
+            newValues = false;
+        }
+
+        ImGui::EndTable();      // Outer Table
+    }
+    // ----- ----- -----   END : Table (Outer)   ----- ----- ----- ----- ----- 
+    // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
 
 
     ImGui::EndChild();
@@ -1526,7 +1795,7 @@ void Application::showChild_Output_bitByteFlip()
 
     ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.711f, 0.711f, 0.711f, 0.45f));
     ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, 5.0f);
-    ImGui::PushStyleVar(ImGuiStyleVar_ScrollbarSize, 10.0f);
+    ImGui::PushStyleVar(ImGuiStyleVar_ScrollbarSize, 12.0f);
 
     float maxHeight = ImGui::GetContentRegionAvail().y;
     ImGui::SetNextWindowSizeConstraints(ImVec2(0.0f, 0.0f), ImVec2(FLT_MAX, maxHeight));
@@ -1552,7 +1821,7 @@ void Application::showChild_Output_bitByteFlip()
     HelpMarker("What This Means -> (?)", result.c_str());
 
     ImGui::EndChild();
-    ImGui::PopStyleVar();   // ScrollBar Size (10.0)
+    ImGui::PopStyleVar();   // ScrollBar Size (12.0)
     ImGui::PopStyleVar();   // Child Rounding (0.5)
     ImGui::PopStyleColor(); // Background Color : Child Window
 }
@@ -1577,7 +1846,7 @@ void Application::showChild_Output_IoGroupMismatch()
 
     ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.711f, 0.711f, 0.711f, 0.45f));
     ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, 5.0f);
-    ImGui::PushStyleVar(ImGuiStyleVar_ScrollbarSize, 10.0f);
+    ImGui::PushStyleVar(ImGuiStyleVar_ScrollbarSize, 12.0f);
 
     float maxHeight = ImGui::GetContentRegionAvail().y;
     ImGui::SetNextWindowSizeConstraints(ImVec2(0.0f, 0.0f), ImVec2(FLT_MAX, maxHeight));
@@ -1700,7 +1969,7 @@ void Application::showChild_Output_IoGroupMismatch()
     // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
     
     ImGui::EndChild();
-    ImGui::PopStyleVar();   // ScrollBar Size (10.0)
+    ImGui::PopStyleVar();   // ScrollBar Size (12.0)
     ImGui::PopStyleVar();   // Child Rounding (0.5)
     ImGui::PopStyleColor(); // Background Color : Child Window
 }
@@ -1709,7 +1978,7 @@ void Application::showChild_Output_IoGroupMismatch()
 
     // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
 
-#pragma region Private  - Child Window: (Boards)    Individual Board Details/Ports
+#pragma region Private  - Child Window: (Board-Info)    Individual Board Details/Ports
 
 /**
 *	@brief  This function is used to display port information
@@ -1944,6 +2213,11 @@ void Application::initImages(LPDIRECT3DDEVICE9 g_pd3dDevice)
     {
         if (texture_IoBackground == NULL) std::cerr << "Rack texture is null" << std::endl;
         std::cerr << "Failed to load texture: \"texture_IoBackground\" " << std::endl;
+    }
+    if (!LoadTextureWithWIC(g_pd3dDevice, ((Utils::ToWString(FileUtils::GetFilePath(FileUtils::IMAGE_PCIEBOARD))).c_str()), &texture_PcieBoard))  // PcieBoard Background Image.png
+    {
+        if (texture_PcieBoard == NULL) std::cerr << "Rack texture is null" << std::endl;
+        std::cerr << "Failed to load texture: \"texture_PcieBoard\" " << std::endl;
     }
 }
 

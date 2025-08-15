@@ -522,6 +522,62 @@ MachineConfig::PartNumber_enum MachineConfig::get_partNum(std::string signalName
 
     // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
 
+#pragma region public   - GET:  (Vector) Get The Indecies Of A Signals Location
+
+/**
+*	@brief  This functions purpose is to find the indecies of a specific
+*           signal contained on a rack and return the indecies. 
+*   @brief  These indecies are for both the json object and cardInfoArray[].
+*   @brief  This function assumes there are no duplicated signals. If
+*           there are duplicated signals, it will return the first one found.
+* 
+*   @param  (string) signal:    This is the signal name you need the indecies of.
+*   @param  (string) part:      This is the part name attached to the signal.
+* 
+*   @return (vector)
+*   @return     The return will be a vector of all the desired indeces.
+*   @return     Vector arrangement: { board_inx , port_inx , channel_inx }.
+*/
+std::vector<int> MachineConfig::get_signalIndecies(std::string signal, std::string part)
+{
+    std::vector<int> indecies;
+    int length_cardArray = sizeof(cardInfoArray) / sizeof(cardInfoArray[0]);
+
+    for (int board_inx = 0; board_inx < length_cardArray; board_inx++)      // For Loop (Outer)
+    {
+        if (cardInfoArray[board_inx].hasRack) 
+        {
+            int port_inx = 0;
+            for (const auto& port : cardInfoArray[board_inx].portInfo)      // For Loop (Inner^1)
+            {
+                if (port.rackNum != INVALID_INT) 
+                {
+                    int channel_inx = 0;
+                    for (const auto& channel : port.channels)               // For Loop (Inner^2)
+                    {
+                        if ((channel.signalStr == signal) && (channel.part_number == part)) {
+                            indecies.push_back(board_inx);
+                            indecies.push_back(port_inx);
+                            indecies.push_back(channel_inx);
+                            return indecies;
+                        }
+
+                        channel_inx++;
+                    } // END : Inner For-Loop (^2)
+                }
+                port_inx++;
+            } // END : Inner For-Loop (^1)
+        }
+    } // END : Outer For-Loop
+
+
+    return indecies;
+}
+
+#pragma endregion
+
+    // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
+
 #pragma region Public   - Validate: Check If Signal Already Exists 
 
 /**
@@ -732,7 +788,6 @@ bool MachineConfig::hasByteFlip()
 */
 void MachineConfig::checkByteIoGroupings()
 {
-    
     int length_cardArray = sizeof(cardInfoArray) / sizeof(cardInfoArray[0]);
 
     for (int i = 0; i < length_cardArray; i++)                      // For : cardInfoArray[...]
@@ -1149,6 +1204,48 @@ void MachineConfig::updateFile()
     {
         set_rawJsonText(getJson().dump(4));
         InitVariables();
+    }
+
+    return;
+}
+
+#pragma endregion
+
+    // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
+
+#pragma region Public   - Update Value Pair:    Signal-PartNum (New PartNum)
+
+/**
+*	@brief  This functions purpose is to update the Part-Number
+*           value for a specific signal.
+*   @brief  ** Will only update local program variables **
+*   @brief  ** Will NOT update json file **
+* 
+*   @param  (string) signal:
+*   @param  (string) original_partNum:
+*   @param  (string) new_partNum:
+* 
+*   @return (bool)  
+*   @return     True:   If value found and updated successfully.
+*   @return     False:  If value was not found and/or failed to update.
+*/
+void MachineConfig::updatePair_SignalPartNum(std::string signal, std::string original_partNum, std::string new_partNum)
+{
+    int board_inx = 0;  int port_inx = 1;   int channel_inx = 2;
+    std::vector<int> indecies = get_signalIndecies(signal, original_partNum);
+
+    try {
+        auto& thisChannel = json_dataMap
+            [CfgStr::Key::motherboard][CfgStr::Key::slots][indecies[board_inx]]
+            [CfgStr::Key::board][CfgStr::Key::ports][indecies[port_inx]]
+            [CfgStr::Key::interface_cards][0][CfgStr::Key::channels][indecies[channel_inx]];
+
+        thisChannel[CfgStr::Key::module][CfgStr::Key::part_number] = new_partNum;
+        cardInfoArray[indecies[board_inx]].portInfo[indecies[port_inx]].channels[indecies[channel_inx]].part_number = new_partNum;
+
+    }
+    catch (const std::exception& e) {
+        OutputDebugStringA("\n ERROR, Failed To Update Local Values:\n\t\t Failed At -> MachineConfig::updatePair_SignalPartNum(...)\n\t\t Attempting To Update \"json_dataMap\" And \"cardInfoArray[]\" ");
     }
 
     return;

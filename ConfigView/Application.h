@@ -17,7 +17,6 @@
 // LOCAL HEADERS
 #include "Utility/FileUtils.h"		// General File Utility Functions.
 #include "MachineConfig.h"			// CLASS-LINK:	Machine Configuration File - Data Storage & Operations.
-#include "Schematic.h"				// CLASS-LINK:	Machine Schematic PDF File - Operational Functions/Vars.
 #include "Settings.h"				// CLASS-LINK:	User (Defined/Changable) Application Settings.
 
 // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- 
@@ -96,6 +95,7 @@ private:
 
 	LPDIRECT3DTEXTURE9 texture_companyLogo = NULL;			// Texture object for company logo.
 	LPDIRECT3DTEXTURE9 texture_IoBackground = NULL;			// Background for each rack in the IO-Screen.
+	LPDIRECT3DTEXTURE9 texture_PcieBoard = NULL;			// Texture object for the pcieBoardOuline Image.
 
 	MachineConfig configFile;			// OBJ:	MachineConfig	Object For Read/Write Access Of The JSON-Type Config File.
 	Settings appSettings;				// OBJ:	Settings		Object For Saving User Selected Settings And Other Settings For Use Throughout Program
@@ -112,6 +112,7 @@ private:
 	void show_fileView(bool* p_open);
 	void show_boardPortsView(bool* p_open);
 	void show_IoRacksView(bool* p_open);
+	void show_BoardsView(bool* p_open);
 	void show_outputView(bool* p_open);
 
 	void	show_appMenu();
@@ -122,6 +123,7 @@ private:
 	void showChild_Info_issueDisplayed();
 	void showChild_Info_thisFile();
 	void	showChild_IO_rack(int board_inx, int port_inx);
+	void showChild_Boards_boardEditor(int board_inx);
 	void	showChild_boardInfo(int board_inx);
 	void showChild_Output_duplicateSignal();
 	void showChild_Output_partMismatch();
